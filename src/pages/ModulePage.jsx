@@ -3,7 +3,7 @@ import { Plus } from "lucide-react"
 import DataTable from "../components/DataTable"
 import Modal from "../components/Modal"
 
-const API_BASE = "http://localhost:5000/api"
+const API_BASE = import.meta.env.VITE_API_URL
 const EMPTY_DATA = []
 
 export default function ModulePage({

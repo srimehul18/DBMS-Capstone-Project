@@ -11,7 +11,7 @@ import {
 } from "lucide-react"
 import StatCard from "../components/StatCard"
 
-const API_BASE = "http://localhost:5000/api"
+const API_BASE = import.meta.env.VITE_API_URL
 
 function StatusBadge({ status }) {
   const normalized = String(status || "Pending")

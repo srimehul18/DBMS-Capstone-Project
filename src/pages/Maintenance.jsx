@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react"
 import ModulePage from "./ModulePage"
 
-const API_BASE = "http://localhost:5000/api"
+const API_BASE = import.meta.env.VITE_API_URL
 
 const columns = [
   { key: "id", label: "Bill ID" },

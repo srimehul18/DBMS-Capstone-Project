@@ -13,7 +13,7 @@ import AmenityBookings from "./pages/AmenityBookings"
 import Visitors from "./pages/Visitors"
 import { ShieldCheck, UserRound, HardHat, Leaf, ArrowLeft } from "lucide-react"
 
-const API_BASE = "http://localhost:5000/api"
+const API_BASE = import.meta.env.VITE_API_URL
 
 const pages = {
   Dashboard,
