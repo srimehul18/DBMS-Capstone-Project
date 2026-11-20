@@ -22,7 +22,7 @@ function formatDateTime(value) {
 
 function StatusBadge({ status }) {
     const styles = {
-        Inside: "bg-emerald-50 text-emerald-700",
+        Inside: "bg-orange-50 text-orange-700",
         "Checked Out": "bg-slate-100 text-slate-600"
     }
 
@@ -147,15 +147,15 @@ export default function Log() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
                     <div className="flex items-center gap-2">
-                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8faf7] text-[#16a995]">
+                        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff0e9] text-[#ef553b]">
                             <ClipboardList size={23} />
                         </div>
 
                         <div>
-                            <h1 className="text-2xl font-bold text-[#176b5b]">
+                            <h1 className="text-2xl font-bold text-[#8f2f24]">
                                 Security Log
                             </h1>
-                            <p className="mt-1 text-sm text-[#78918c]">
+                            <p className="mt-1 text-sm text-[#806e69]">
                                 View visitor entries and check out visitors who are still inside.
                             </p>
                         </div>
@@ -165,7 +165,7 @@ export default function Log() {
                 <button
                     onClick={fetchLogs}
                     disabled={loading}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dcebe7] bg-white px-4 py-2.5 text-sm font-semibold text-[#176b5b] transition hover:bg-[#e8faf7] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#eedbd3] bg-white px-4 py-2.5 text-sm font-semibold text-[#8f2f24] transition hover:bg-[#fff0e9] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     <RefreshCw
                         size={16}
@@ -185,51 +185,51 @@ export default function Log() {
             )}
 
             <div className="grid gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl border border-[#e5efed] bg-white p-5 shadow-sm">
-                    <p className="text-sm text-[#78918c]">Total Log Records</p>
-                    <p className="mt-2 text-3xl font-bold text-[#176b5b]">
+                <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5 shadow-sm">
+                    <p className="text-sm text-[#806e69]">Total Log Records</p>
+                    <p className="mt-2 text-3xl font-bold text-[#8f2f24]">
                         {logs.length}
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#e5efed] bg-white p-5 shadow-sm">
-                    <p className="text-sm text-[#78918c]">Currently Inside</p>
-                    <p className="mt-2 text-3xl font-bold text-emerald-700">
+                <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5 shadow-sm">
+                    <p className="text-sm text-[#806e69]">Currently Inside</p>
+                    <p className="mt-2 text-3xl font-bold text-orange-700">
                         {insideCount}
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#e5efed] bg-white p-5 shadow-sm">
-                    <p className="text-sm text-[#78918c]">Checked Out</p>
+                <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5 shadow-sm">
+                    <p className="text-sm text-[#806e69]">Checked Out</p>
                     <p className="mt-2 text-3xl font-bold text-slate-600">
                         {checkedOutCount}
                     </p>
                 </div>
             </div>
 
-            <div className="rounded-2xl border border-[#e5efed] bg-white shadow-sm">
-                <div className="flex flex-col justify-between gap-3 border-b border-[#e5efed] p-5 sm:flex-row sm:items-center">
+            <div className="rounded-2xl border border-[#f0e2dc] bg-white shadow-sm">
+                <div className="flex flex-col justify-between gap-3 border-b border-[#f0e2dc] p-5 sm:flex-row sm:items-center">
                     <div>
-                        <h2 className="font-bold text-[#244b43]">
+                        <h2 className="font-bold text-[#49332e]">
                             Visitor Activity History
                         </h2>
 
-                        <p className="mt-1 text-xs text-[#91a6a1]">
+                        <p className="mt-1 text-xs text-[#a8958e]">
                             {lastUpdated
                                 ? `Last refreshed ${lastUpdated.toLocaleTimeString("en-IN")}`
                                 : "Waiting for records"}
                         </p>
                     </div>
 
-                    <label className="flex items-center gap-2 rounded-xl border border-[#e5efed] bg-[#f8fcfb] px-3 py-2.5">
-                        <Search size={17} className="text-[#78918c]" />
+                    <label className="flex items-center gap-2 rounded-xl border border-[#f0e2dc] bg-[#fff7f3] px-3 py-2.5">
+                        <Search size={17} className="text-[#806e69]" />
 
                         <input
                             type="search"
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search logs..."
-                            className="w-full bg-transparent text-sm outline-none placeholder:text-[#9aada8] sm:w-56"
+                            className="w-full bg-transparent text-sm outline-none placeholder:text-[#a8958e] sm:w-56"
                         />
                     </label>
                 </div>
@@ -248,21 +248,21 @@ export default function Log() {
                 )}
 
                 {loading && logs.length === 0 ? (
-                    <div className="p-12 text-center text-sm text-[#78918c]">
+                    <div className="p-12 text-center text-sm text-[#806e69]">
                         Loading security logs...
                     </div>
                 ) : !error && filteredLogs.length === 0 ? (
                     <div className="p-12 text-center">
                         <Clock
                             size={30}
-                            className="mx-auto mb-3 text-[#91a6a1]"
+                            className="mx-auto mb-3 text-[#a8958e]"
                         />
 
-                        <p className="font-semibold text-[#244b43]">
+                        <p className="font-semibold text-[#49332e]">
                             No security logs found
                         </p>
 
-                        <p className="mt-1 text-sm text-[#78918c]">
+                        <p className="mt-1 text-sm text-[#806e69]">
                             {search
                                 ? "Try a different search term."
                                 : "Visitor entry records will appear here."}
@@ -271,7 +271,7 @@ export default function Log() {
                 ) : (
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[1200px] text-left text-sm">
-                            <thead className="bg-[#f8fcfb] text-xs uppercase tracking-wide text-[#78918c]">
+                            <thead className="bg-[#fff7f3] text-xs uppercase tracking-wide text-[#806e69]">
                                 <tr>
                                     <th className="px-5 py-4">Log ID</th>
                                     <th className="px-5 py-4">Visitor</th>
@@ -286,47 +286,47 @@ export default function Log() {
                                 </tr>
                             </thead>
 
-                            <tbody className="divide-y divide-[#edf3f1]">
+                            <tbody className="divide-y divide-[#f5e9e4]">
                                 {filteredLogs.map((log) => (
                                     <tr
                                         key={log.id}
-                                        className="transition hover:bg-[#f8fcfb]"
+                                        className="transition hover:bg-[#fff7f3]"
                                     >
-                                        <td className="px-5 py-4 font-semibold text-[#176b5b]">
+                                        <td className="px-5 py-4 font-semibold text-[#8f2f24]">
                                             #{log.id}
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <p className="font-semibold text-[#244b43]">
+                                            <p className="font-semibold text-[#49332e]">
                                                 {log.visitorName || "—"}
                                             </p>
-                                            <p className="mt-1 text-xs text-[#78918c]">
+                                            <p className="mt-1 text-xs text-[#806e69]">
                                                 {log.visitorPhone || "No phone"}
                                             </p>
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <p className="text-[#244b43]">
+                                            <p className="text-[#49332e]">
                                                 {log.residentName || "—"}
                                             </p>
-                                            <p className="mt-1 text-xs text-[#78918c]">
+                                            <p className="mt-1 text-xs text-[#806e69]">
                                                 {log.apartment || "—"}
                                             </p>
                                         </td>
 
-                                        <td className="px-5 py-4 text-[#56716a]">
+                                        <td className="px-5 py-4 text-[#725b54]">
                                             {log.purpose || "—"}
                                         </td>
 
-                                        <td className="px-5 py-4 whitespace-nowrap text-[#56716a]">
+                                        <td className="px-5 py-4 whitespace-nowrap text-[#725b54]">
                                             {formatDateTime(log.entryTime)}
                                         </td>
 
-                                        <td className="px-5 py-4 whitespace-nowrap text-[#56716a]">
+                                        <td className="px-5 py-4 whitespace-nowrap text-[#725b54]">
                                             {formatDateTime(log.exitTime)}
                                         </td>
 
-                                        <td className="px-5 py-4 text-[#56716a]">
+                                        <td className="px-5 py-4 text-[#725b54]">
                                             {log.staffId ?? "—"}
                                         </td>
 
@@ -334,7 +334,7 @@ export default function Log() {
                                             <StatusBadge status={log.visitorStatus} />
                                         </td>
 
-                                        <td className="max-w-48 px-5 py-4 text-[#56716a]">
+                                        <td className="max-w-48 px-5 py-4 text-[#725b54]">
                                             <span className="line-clamp-2">
                                                 {log.remarks || "—"}
                                             </span>
@@ -345,13 +345,13 @@ export default function Log() {
                                                 <button
                                                     onClick={() => handleCheckOut(log)}
                                                     disabled={checkingOutId !== null}
-                                                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#16a995] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#118575] disabled:cursor-not-allowed disabled:opacity-50"
+                                                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-[#ef553b] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#d9442f] disabled:cursor-not-allowed disabled:opacity-50"
                                                 >
                                                     <LogOut size={14} />
                                                     {checkingOutId === log.id ? "Checking out..." : "Check Out"}
                                                 </button>
                                             ) : (
-                                                <span className="text-xs text-[#91a6a1]">Completed</span>
+                                                <span className="text-xs text-[#a8958e]">Completed</span>
                                             )}
                                         </td>
                                     </tr>
@@ -361,7 +361,7 @@ export default function Log() {
                     </div>
                 )}
 
-                <div className="border-t border-[#e5efed] px-5 py-3 text-xs text-[#91a6a1]">
+                <div className="border-t border-[#f0e2dc] px-5 py-3 text-xs text-[#a8958e]">
                     Showing {filteredLogs.length} of {logs.length} records · Read-only audit view
                 </div>
             </div>

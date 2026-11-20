@@ -327,20 +327,20 @@ export default function ModulePage({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-sm text-[#78918c]">
+          <p className="text-sm text-[#806e69]">
             Society management
           </p>
 
-          <h1 className="mt-1 text-2xl font-bold text-[#183b37]">
+          <h1 className="mt-1 text-2xl font-bold text-[#332624]">
             {title}
           </h1>
 
-          <p className="mt-2 text-sm text-[#78918c]">
+          <p className="mt-2 text-sm text-[#806e69]">
             {description}
           </p>
 
           {isResident && resident && (
-            <p className="mt-2 text-sm font-medium text-[#118575]">
+            <p className="mt-2 text-sm font-medium text-[#d9442f]">
               Resident: {resident.name} · Apartment {resident.apartment}
             </p>
           )}
@@ -349,7 +349,7 @@ export default function ModulePage({
         {canAdd && (
           <button
             onClick={openForm}
-            className="flex items-center gap-2 rounded-xl bg-[#16a995] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#118575]"
+            className="flex items-center gap-2 rounded-xl bg-[#ef553b] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#d9442f]"
           >
             <Plus size={18} />
             {addLabel || "Add Record"}
@@ -359,7 +359,7 @@ export default function ModulePage({
 
       {loading && (
         <p
-          className="text-sm text-[#78918c]"
+          className="text-sm text-[#806e69]"
           role="status"
         >
           Loading records...
@@ -420,7 +420,7 @@ export default function ModulePage({
 
             {fields.map((field) => (
               <div key={field.key}>
-                <label className="mb-1.5 block text-sm font-medium text-[#53776e]">
+                <label className="mb-1.5 block text-sm font-medium text-[#725b54]">
                   {field.label}
                 </label>
 
@@ -434,7 +434,7 @@ export default function ModulePage({
                         [field.key]: event.target.value
                       }))
                     }
-                    className="w-full rounded-xl border border-[#dcebe7] bg-white px-3 py-2.5 text-sm text-[#183b37]"
+                    className="w-full rounded-xl border border-[#eedbd3] bg-white px-3 py-2.5 text-sm text-[#332624]"
                   >
                     <option value="">
                       {field.placeholder || `Select ${field.label.toLowerCase()}`}
@@ -469,7 +469,7 @@ export default function ModulePage({
                         [field.key]: event.target.value
                       }))
                     }
-                    className="w-full rounded-xl border border-[#dcebe7] bg-white px-3 py-2.5 text-sm text-[#183b37] placeholder:text-[#9aada8]"
+                    className="w-full rounded-xl border border-[#eedbd3] bg-white px-3 py-2.5 text-sm text-[#332624] placeholder:text-[#a8958e]"
                   />
                 )}
               </div>
@@ -485,7 +485,7 @@ export default function ModulePage({
               </p>
             )}
 
-            <div className="flex justify-end gap-3 border-t border-[#edf3f1] pt-4">
+            <div className="flex justify-end gap-3 border-t border-[#f5e9e4] pt-4">
               <button
                 type="button"
                 disabled={saving}
@@ -494,7 +494,7 @@ export default function ModulePage({
                   setEditingRecord(null)
                   setError("")
                 }}
-                className="rounded-xl border border-[#dcebe7] px-4 py-2.5 text-sm font-semibold text-[#53776e] hover:bg-[#f5fbfa] disabled:opacity-50"
+                className="rounded-xl border border-[#eedbd3] px-4 py-2.5 text-sm font-semibold text-[#725b54] hover:bg-[#fffaf7] disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -502,7 +502,7 @@ export default function ModulePage({
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-xl bg-[#16a995] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#118575] disabled:opacity-50"
+                className="rounded-xl bg-[#ef553b] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#d9442f] disabled:opacity-50"
               >
                 {saving
                   ? "Saving..."

@@ -41,23 +41,23 @@ function formatDateTime(value) {
 
 function StatCard({ title, value, description, icon: Icon }) {
   return (
-    <div className="rounded-2xl border border-[#e5efed] bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-[#78918c]">
+          <p className="text-sm font-medium text-[#806e69]">
             {title}
           </p>
 
-          <p className="mt-3 text-3xl font-bold text-[#176b5b]">
+          <p className="mt-3 text-3xl font-bold text-[#8f2f24]">
             {value}
           </p>
 
-          <p className="mt-2 text-xs text-[#91a6a1]">
+          <p className="mt-2 text-xs text-[#a8958e]">
             {description}
           </p>
         </div>
 
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8faf7] text-[#16a995]">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff0e9] text-[#ef553b]">
           <Icon size={22} />
         </div>
       </div>
@@ -69,23 +69,23 @@ function QuickAction({ title, description, icon: Icon, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="flex w-full items-center gap-4 rounded-xl border border-[#e5efed] bg-white p-4 text-left transition hover:border-[#16a995] hover:bg-[#f8fcfb]"
+      className="flex w-full items-center gap-4 rounded-xl border border-[#f0e2dc] bg-white p-4 text-left transition hover:border-[#ef553b] hover:bg-[#fff7f3]"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e8faf7] text-[#16a995]">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff0e9] text-[#ef553b]">
         <Icon size={21} />
       </div>
 
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-[#244b43]">
+        <p className="font-semibold text-[#49332e]">
           {title}
         </p>
 
-        <p className="mt-1 text-xs text-[#78918c]">
+        <p className="mt-1 text-xs text-[#806e69]">
           {description}
         </p>
       </div>
 
-      <ArrowRight size={17} className="text-[#78918c]" />
+      <ArrowRight size={17} className="text-[#806e69]" />
     </button>
   )
 }
@@ -194,15 +194,15 @@ export default function StaffDashboard({ setActivePage }) {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <p className="text-sm font-medium text-[#16a995]">
+          <p className="text-sm font-medium text-[#ef553b]">
             Staff workspace
           </p>
 
-          <h1 className="mt-1 text-2xl font-bold text-[#176b5b]">
+          <h1 className="mt-1 text-2xl font-bold text-[#8f2f24]">
             Staff Dashboard
           </h1>
 
-          <p className="mt-2 text-sm text-[#78918c]">
+          <p className="mt-2 text-sm text-[#806e69]">
             Monitor visitors, security activity and resident complaints.
           </p>
         </div>
@@ -210,7 +210,7 @@ export default function StaffDashboard({ setActivePage }) {
         <button
           onClick={loadDashboard}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#dcebe7] bg-white px-4 py-2.5 text-sm font-semibold text-[#176b5b] transition hover:bg-[#e8faf7] disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#eedbd3] bg-white px-4 py-2.5 text-sm font-semibold text-[#8f2f24] transition hover:bg-[#fff0e9] disabled:opacity-60"
         >
           <RefreshCw
             size={16}
@@ -271,31 +271,31 @@ export default function StaffDashboard({ setActivePage }) {
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <section className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-[#e5efed] p-5">
+        <section className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-[#f0e2dc] p-5">
             <div>
-              <h2 className="font-bold text-[#244b43]">
+              <h2 className="font-bold text-[#49332e]">
                 Recent Security Activity
               </h2>
 
-              <p className="mt-1 text-xs text-[#91a6a1]">
+              <p className="mt-1 text-xs text-[#a8958e]">
                 Latest visitor log records
               </p>
             </div>
 
-            <Clock size={20} className="text-[#16a995]" />
+            <Clock size={20} className="text-[#ef553b]" />
           </div>
 
           {loading ? (
-            <p className="p-6 text-sm text-[#78918c]">
+            <p className="p-6 text-sm text-[#806e69]">
               Loading activity...
             </p>
           ) : recentLogs.length === 0 ? (
-            <p className="p-6 text-sm text-[#78918c]">
+            <p className="p-6 text-sm text-[#806e69]">
               No security activity found.
             </p>
           ) : (
-            <div className="divide-y divide-[#edf3f1]">
+            <div className="divide-y divide-[#f5e9e4]">
               {recentLogs.map((log) => {
                 const status =
                   log.visitorStatus ||
@@ -308,17 +308,17 @@ export default function StaffDashboard({ setActivePage }) {
                     className="flex items-start justify-between gap-3 p-4"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#244b43]">
+                      <p className="truncate text-sm font-semibold text-[#49332e]">
                         {log.visitorName ||
                           log.name ||
                           "Visitor"}
                       </p>
 
-                      <p className="mt-1 text-xs text-[#78918c]">
+                      <p className="mt-1 text-xs text-[#806e69]">
                         {log.purpose || "No purpose recorded"}
                       </p>
 
-                      <p className="mt-1 text-xs text-[#91a6a1]">
+                      <p className="mt-1 text-xs text-[#a8958e]">
                         {formatDateTime(
                           log.entryTime || log.entry_time
                         )}
@@ -328,7 +328,7 @@ export default function StaffDashboard({ setActivePage }) {
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
                         status === "Inside"
-                          ? "bg-emerald-50 text-emerald-700"
+                          ? "bg-orange-50 text-orange-700"
                           : status === "Checked Out"
                             ? "bg-slate-100 text-slate-600"
                             : "bg-amber-50 text-amber-700"
@@ -342,22 +342,22 @@ export default function StaffDashboard({ setActivePage }) {
             </div>
           )}
 
-          <div className="border-t border-[#e5efed] p-4">
+          <div className="border-t border-[#f0e2dc] p-4">
             <button
               onClick={() => goTo("Security Log")}
-              className="text-sm font-semibold text-[#118575] hover:underline"
+              className="text-sm font-semibold text-[#d9442f] hover:underline"
             >
               Open Security Log →
             </button>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#e5efed] bg-[#f8fcfb] p-5">
-          <h2 className="font-bold text-[#244b43]">
+        <section className="rounded-2xl border border-[#f0e2dc] bg-[#fff7f3] p-5">
+          <h2 className="font-bold text-[#49332e]">
             Quick Actions
           </h2>
 
-          <p className="mt-1 text-xs text-[#91a6a1]">
+          <p className="mt-1 text-xs text-[#a8958e]">
             Common staff tasks
           </p>
 

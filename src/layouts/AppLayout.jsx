@@ -21,7 +21,7 @@ export default function AppLayout({
   }
 
   return (
-    <div className="flex min-h-screen bg-[#f5fbfa]">
+    <div className="flex min-h-screen bg-[#fffaf7]">
       <div className="sticky top-0 h-screen">
         <Sidebar
           activePage={activePage}
@@ -47,7 +47,7 @@ export default function AppLayout({
           </div>
         </div>
 
-        <footer className="px-8 pb-6 text-center text-xs text-[#91a6a1]">
+        <footer className="px-8 pb-6 text-center text-xs text-[#a8958e]">
           MySociety · Apartment & Society Management System
         </footer>
       </main>

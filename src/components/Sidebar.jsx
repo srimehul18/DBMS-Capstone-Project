@@ -67,41 +67,41 @@ export default function Sidebar({
     <aside
       className={`${
         collapsed ? "w-[84px]" : "w-[260px]"
-      } flex h-screen flex-col border-r border-[#e5efed] bg-white transition-all duration-300`}
+      } flex h-screen flex-col border-r border-[#f0e2dc] bg-white transition-all duration-300`}
     >
-      <div className="flex h-[84px] items-center gap-3 border-b border-[#edf3f1] px-5">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#e8faf7] text-[#16a995]">
+      <div className="flex h-[84px] items-center gap-3 border-b border-[#f5e9e4] px-5">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#fff0e9] text-[#ef553b]">
           <Leaf size={25} />
         </div>
 
         {!collapsed && (
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-[#176b5b]">
+            <h1 className="text-xl font-extrabold tracking-tight text-[#8f2f24]">
               MySociety
             </h1>
-            <p className="text-[11px] font-medium tracking-wide text-[#78918c]">
+            <p className="text-[11px] font-medium tracking-wide text-[#806e69]">
               COMMUNITY PORTAL
             </p>
           </div>
         )}
       </div>
 
-      <div className="border-b border-[#edf3f1] px-3 py-3">
+      <div className="border-b border-[#f5e9e4] px-3 py-3">
         {!collapsed ? (
           <>
-            <p className="px-2 text-[10px] font-bold tracking-[0.16em] text-[#91a6a1]">
+            <p className="px-2 text-[10px] font-bold tracking-[0.16em] text-[#a8958e]">
               CURRENT ROLE
             </p>
 
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-[#f5fbfa] px-3 py-2">
-              <span className="truncate text-sm font-semibold text-[#176b5b]">
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-[#fffaf7] px-3 py-2">
+              <span className="truncate text-sm font-semibold text-[#8f2f24]">
                 {role}
               </span>
 
               <button
                 onClick={onSwitchRole}
                 title="Switch role"
-                className="shrink-0 rounded-lg p-2 text-[#118575] hover:bg-[#e8faf7]"
+                className="shrink-0 rounded-lg p-2 text-[#d9442f] hover:bg-[#fff0e9]"
               >
                 <ArrowLeftRight size={16} />
               </button>
@@ -111,7 +111,7 @@ export default function Sidebar({
           <button
             onClick={onSwitchRole}
             title={`Current role: ${role}. Switch role`}
-            className="flex w-full justify-center rounded-xl p-3 text-[#118575] hover:bg-[#e8faf7]"
+            className="flex w-full justify-center rounded-xl p-3 text-[#d9442f] hover:bg-[#fff0e9]"
           >
             <ArrowLeftRight size={18} />
           </button>
@@ -122,7 +122,7 @@ export default function Sidebar({
         {visibleNavigation.map(group => (
           <div key={group.title}>
             {!collapsed && (
-              <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.16em] text-[#91a6a1]">
+              <p className="mb-3 px-3 text-[10px] font-bold tracking-[0.16em] text-[#a8958e]">
                 {group.title}
               </p>
             )}
@@ -138,8 +138,8 @@ export default function Sidebar({
                     onClick={() => setActivePage(name)}
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${
                       active
-                        ? "bg-[#e8faf7] text-[#118575]"
-                        : "text-[#718781] hover:bg-[#f5fbfa] hover:text-[#176b5b]"
+                        ? "bg-[#fff0e9] text-[#d9442f]"
+                        : "text-[#806e69] hover:bg-[#fffaf7] hover:text-[#8f2f24]"
                     }`}
                   >
                     <Icon
@@ -151,7 +151,7 @@ export default function Sidebar({
                     {!collapsed && <span>{name}</span>}
 
                     {!collapsed && active && (
-                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#16a995]" />
+                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#ef553b]" />
                     )}
                   </button>
                 )
@@ -161,10 +161,10 @@ export default function Sidebar({
         ))}
       </nav>
 
-      <div className="border-t border-[#edf3f1] p-3">
+      <div className="border-t border-[#f5e9e4] p-3">
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl p-3 text-sm text-[#78918c] hover:bg-[#f5fbfa]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl p-3 text-sm text-[#806e69] hover:bg-[#fffaf7]"
         >
           <ChevronLeft
             size={18}

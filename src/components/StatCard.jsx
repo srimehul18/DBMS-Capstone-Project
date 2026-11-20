@@ -8,36 +8,36 @@ export default function StatCard({
 }) {
   const themes = {
     teal: {
-      icon: "bg-[#e8faf7] text-[#16a995]",
-      line: "bg-[#16a995]",
+      icon: "bg-[#fff0e9] text-[#ef553b]",
+      line: "bg-[#ef553b]",
     },
     green: {
-      icon: "bg-[#e7f7ee] text-[#25845b]",
-      line: "bg-[#25845b]",
+      icon: "bg-[#fff0e9] text-[#c94a31]",
+      line: "bg-[#c94a31]",
     },
     aqua: {
-      icon: "bg-[#e9f5fb] text-[#4489a5]",
-      line: "bg-[#4489a5]",
+      icon: "bg-[#fff3eb] text-[#b65b35]",
+      line: "bg-[#b65b35]",
     },
     mint: {
-      icon: "bg-[#eff8e8] text-[#719d4b]",
-      line: "bg-[#719d4b]",
+      icon: "bg-[#fff3e6] text-[#c96a2d]",
+      line: "bg-[#c96a2d]",
     },
   };
 
   const theme = themes[accent] || themes.teal;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[#e5efed] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="relative overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-[#78918c]">
+          <p className="text-sm font-medium text-[#806e69]">
             {title}
           </p>
-          <h3 className="mt-3 text-3xl font-bold tracking-tight text-[#183b37]">
+          <h3 className="mt-3 text-3xl font-bold tracking-tight text-[#332624]">
             {value}
           </h3>
-          <p className="mt-2 text-xs text-[#91a6a1]">{subtitle}</p>
+          <p className="mt-2 text-xs text-[#a8958e]">{subtitle}</p>
         </div>
 
         {Icon && (

@@ -175,7 +175,7 @@ function ResidentDashboard({ resident }) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#e5efed] bg-white p-10 text-center text-[#668780]">
+      <div className="rounded-2xl border border-[#f0e2dc] bg-white p-10 text-center text-[#806e69]">
         Loading your personal dashboard...
       </div>
     )
@@ -183,33 +183,33 @@ function ResidentDashboard({ resident }) {
 
   return (
     <div className="space-y-7">
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#e2f8f3] via-[#edf9f6] to-[#f7fcfb] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#ffe3d8] via-[#fff0e9] to-[#fffaf7] p-6 sm:p-8">
         <div className="relative z-10">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#118575]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#d9442f]">
             <Building2 size={14} />
             MY RESIDENT PORTAL
           </span>
 
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#176b5b] sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#8f2f24] sm:text-3xl">
             Welcome back, {resident?.name || "Resident"}!
           </h1>
 
-          <p className="mt-2 text-sm leading-6 text-[#668780]">
+          <p className="mt-2 text-sm leading-6 text-[#806e69]">
             Here is your personal overview of maintenance, payments,
             complaints and amenity bookings.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-3">
-            <div className="rounded-xl bg-white/80 px-3 py-2 text-sm text-[#53776e]">
+            <div className="rounded-xl bg-white/80 px-3 py-2 text-sm text-[#725b54]">
               <span className="text-xs">Your apartment</span>
-              <p className="font-bold text-[#176b5b]">
+              <p className="font-bold text-[#8f2f24]">
                 {resident?.apartment || "Apartment not available"}
               </p>
             </div>
 
-            <div className="rounded-xl bg-white/80 px-3 py-2 text-sm text-[#53776e]">
+            <div className="rounded-xl bg-white/80 px-3 py-2 text-sm text-[#725b54]">
               <span className="text-xs">Resident ID</span>
-              <p className="font-bold text-[#176b5b]">
+              <p className="font-bold text-[#8f2f24]">
                 {resident?.id}
               </p>
             </div>
@@ -233,64 +233,64 @@ function ResidentDashboard({ resident }) {
       )}
 
       <section>
-        <h2 className="text-lg font-bold text-[#183b37]">
+        <h2 className="text-lg font-bold text-[#332624]">
           Your society at a glance
         </h2>
-        <p className="mt-1 text-sm text-[#78918c]">
+        <p className="mt-1 text-sm text-[#806e69]">
           Your personal records, not society-wide statistics.
         </p>
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-2xl border border-[#e5efed] bg-white p-5">
-            <Wallet className="text-[#118575]" size={22} />
-            <p className="mt-4 text-sm text-[#78918c]">Outstanding balance</p>
-            <p className="mt-1 text-2xl font-bold text-[#183b37]">
+          <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5">
+            <Wallet className="text-[#d9442f]" size={22} />
+            <p className="mt-4 text-sm text-[#806e69]">Outstanding balance</p>
+            <p className="mt-1 text-2xl font-bold text-[#332624]">
               {money(outstanding)}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e5efed] bg-white p-5">
-            <CalendarDays className="text-[#118575]" size={22} />
-            <p className="mt-4 text-sm text-[#78918c]">Next unpaid bill due</p>
-            <p className="mt-1 text-lg font-bold text-[#183b37]">
+          <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5">
+            <CalendarDays className="text-[#d9442f]" size={22} />
+            <p className="mt-4 text-sm text-[#806e69]">Next unpaid bill due</p>
+            <p className="mt-1 text-lg font-bold text-[#332624]">
               {nextDueBill ? formatDate(nextDueBill.dueDate) : "No unpaid bills"}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e5efed] bg-white p-5">
-            <ClipboardList className="text-[#118575]" size={22} />
-            <p className="mt-4 text-sm text-[#78918c]">Open complaints</p>
-            <p className="mt-1 text-2xl font-bold text-[#183b37]">
+          <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5">
+            <ClipboardList className="text-[#d9442f]" size={22} />
+            <p className="mt-4 text-sm text-[#806e69]">Open complaints</p>
+            <p className="mt-1 text-2xl font-bold text-[#332624]">
               {openComplaints.length}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e5efed] bg-white p-5">
-            <CalendarCheck className="text-[#118575]" size={22} />
-            <p className="mt-4 text-sm text-[#78918c]">Upcoming bookings</p>
-            <p className="mt-1 text-2xl font-bold text-[#183b37]">
+          <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5">
+            <CalendarCheck className="text-[#d9442f]" size={22} />
+            <p className="mt-4 text-sm text-[#806e69]">Upcoming bookings</p>
+            <p className="mt-1 text-2xl font-bold text-[#332624]">
               {upcomingBookings.length}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white">
-        <div className="border-b border-[#edf3f1] p-5">
-          <h2 className="font-bold text-[#183b37]">My maintenance bills</h2>
-          <p className="mt-1 text-sm text-[#78918c]">
+      <section className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white">
+        <div className="border-b border-[#f5e9e4] p-5">
+          <h2 className="font-bold text-[#332624]">My maintenance bills</h2>
+          <p className="mt-1 text-sm text-[#806e69]">
             Your bill amounts, late fees and remaining balances.
           </p>
         </div>
 
         {bills.length === 0 ? (
-          <p className="p-5 text-sm text-[#78918c]">
+          <p className="p-5 text-sm text-[#806e69]">
             No maintenance bills were found for your apartment.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[650px] text-left text-sm">
-              <thead className="bg-[#f8fcfb] text-xs text-[#78918c]">
+              <thead className="bg-[#fff7f3] text-xs text-[#806e69]">
                 <tr>
                   <th className="px-5 py-3">Billing month</th>
                   <th className="px-5 py-3">Bill amount</th>
@@ -304,9 +304,9 @@ function ResidentDashboard({ resident }) {
                 {bills.map((bill) => (
                   <tr
                     key={bill.id ?? bill.billId}
-                    className="border-t border-[#edf3f1]"
+                    className="border-t border-[#f5e9e4]"
                   >
-                    <td className="px-5 py-4 text-[#183b37]">
+                    <td className="px-5 py-4 text-[#332624]">
                       {bill.month
                         ? String(bill.month).slice(0, 7)
                         : bill.billingMonth
@@ -339,30 +339,30 @@ function ResidentDashboard({ resident }) {
       </section>
 
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white">
-          <div className="border-b border-[#edf3f1] p-5">
-            <h2 className="font-bold text-[#183b37]">My recent payments</h2>
-            <p className="mt-1 text-sm text-[#78918c]">
+        <div className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white">
+          <div className="border-b border-[#f5e9e4] p-5">
+            <h2 className="font-bold text-[#332624]">My recent payments</h2>
+            <p className="mt-1 text-sm text-[#806e69]">
               Your maintenance payment records.
             </p>
           </div>
 
           {payments.length === 0 ? (
-            <p className="p-5 text-sm text-[#78918c]">
+            <p className="p-5 text-sm text-[#806e69]">
               No payment records found.
             </p>
           ) : (
-            <div className="divide-y divide-[#edf3f1]">
+            <div className="divide-y divide-[#f5e9e4]">
               {payments.slice(0, 5).map((payment, index) => (
                 <div
                   key={payment.id ?? payment.paymentId ?? index}
                   className="flex items-center justify-between gap-3 p-5"
                 >
                   <div>
-                    <p className="font-semibold text-[#183b37]">
+                    <p className="font-semibold text-[#332624]">
                       {money(payment.amount ?? payment.amountPaid)}
                     </p>
-                    <p className="mt-1 text-xs text-[#78918c]">
+                    <p className="mt-1 text-xs text-[#806e69]">
                       {formatDate(payment.payDate ?? payment.paymentDate)}
                       {payment.method ? ` · ${payment.method}` : ""}
                     </p>
@@ -374,20 +374,20 @@ function ResidentDashboard({ resident }) {
           )}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white">
-          <div className="border-b border-[#edf3f1] p-5">
-            <h2 className="font-bold text-[#183b37]">My complaints</h2>
-            <p className="mt-1 text-sm text-[#78918c]">
+        <div className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white">
+          <div className="border-b border-[#f5e9e4] p-5">
+            <h2 className="font-bold text-[#332624]">My complaints</h2>
+            <p className="mt-1 text-sm text-[#806e69]">
               Track the status of your reported issues.
             </p>
           </div>
 
           {complaints.length === 0 ? (
-            <p className="p-5 text-sm text-[#78918c]">
+            <p className="p-5 text-sm text-[#806e69]">
               You have no complaints on record.
             </p>
           ) : (
-            <div className="divide-y divide-[#edf3f1]">
+            <div className="divide-y divide-[#f5e9e4]">
               {complaints.slice(0, 5).map((complaint, index) => (
                 <div
                   key={complaint.id ?? complaint.complaintId ?? index}
@@ -395,10 +395,10 @@ function ResidentDashboard({ resident }) {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-semibold text-[#183b37]">
+                      <p className="font-semibold text-[#332624]">
                         {complaint.title}
                       </p>
-                      <p className="mt-1 text-xs text-[#78918c]">
+                      <p className="mt-1 text-xs text-[#806e69]">
                         {complaint.category || "General"}
                         {complaint.createdDate
                           ? ` · ${formatDate(complaint.createdDate)}`
@@ -414,30 +414,30 @@ function ResidentDashboard({ resident }) {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white">
-        <div className="border-b border-[#edf3f1] p-5">
-          <h2 className="font-bold text-[#183b37]">My amenity bookings</h2>
-          <p className="mt-1 text-sm text-[#78918c]">
+      <section className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white">
+        <div className="border-b border-[#f5e9e4] p-5">
+          <h2 className="font-bold text-[#332624]">My amenity bookings</h2>
+          <p className="mt-1 text-sm text-[#806e69]">
             Your facility reservations and booking statuses.
           </p>
         </div>
 
         {bookings.length === 0 ? (
-          <p className="p-5 text-sm text-[#78918c]">
+          <p className="p-5 text-sm text-[#806e69]">
             You have no amenity bookings on record.
           </p>
         ) : (
-          <div className="divide-y divide-[#edf3f1]">
+          <div className="divide-y divide-[#f5e9e4]">
             {bookings.slice(0, 5).map((booking, index) => (
               <div
                 key={booking.id ?? booking.bookingId ?? index}
                 className="flex flex-wrap items-center justify-between gap-3 p-5"
               >
                 <div>
-                  <p className="font-semibold text-[#183b37]">
+                  <p className="font-semibold text-[#332624]">
                     {booking.amenity || "Amenity booking"}
                   </p>
-                  <p className="mt-1 text-xs text-[#78918c]">
+                  <p className="mt-1 text-xs text-[#806e69]">
                     {formatDate(booking.startTime)}
                     {booking.endTime
                       ? ` – ${formatDate(booking.endTime)}`
@@ -451,7 +451,7 @@ function ResidentDashboard({ resident }) {
         )}
       </section>
 
-      <p className="text-center text-xs text-[#91a6a1]">
+      <p className="text-center text-xs text-[#a8958e]">
         MySociety · Your personal society overview
       </p>
     </div>
@@ -460,15 +460,15 @@ function ResidentDashboard({ resident }) {
 
 function StatusBadge({ status }) {
   const styles = {
-    Paid: "bg-[#e7f7ee] text-[#25845b]",
-    Pending: "bg-[#fff6df] text-[#a87917]",
-    Overdue: "bg-[#fff0ed] text-[#c45a4a]",
-    Open: "bg-[#e9f5fb] text-[#4489a5]",
-    "In Progress": "bg-[#e8faf7] text-[#118575]",
-    Resolved: "bg-[#e7f7ee] text-[#25845b]",
-    High: "bg-[#fff0ed] text-[#c45a4a]",
-    Medium: "bg-[#fff6df] text-[#a87917]",
-    Low: "bg-[#e8faf7] text-[#118575]",
+    Paid: "bg-[#fff0e9] text-[#c94a31]",
+    Pending: "bg-[#fff1dd] text-[#ae5a20]",
+    Overdue: "bg-[#fff0e9] text-[#c74232]",
+    Open: "bg-[#fff3eb] text-[#b65b35]",
+    "In Progress": "bg-[#fff0e9] text-[#d9442f]",
+    Resolved: "bg-[#fff0e9] text-[#c94a31]",
+    High: "bg-[#fff0e9] text-[#c74232]",
+    Medium: "bg-[#fff1dd] text-[#ae5a20]",
+    Low: "bg-[#fff0e9] text-[#d9442f]",
   }
 
   return (

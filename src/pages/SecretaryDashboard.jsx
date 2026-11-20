@@ -16,19 +16,19 @@ const API_BASE = import.meta.env.VITE_API_URL
 function StatusBadge({ status }) {
   const normalized = String(status || "Pending")
   const styles = {
-    Paid: "bg-[#e7f7ee] text-[#25845b]",
-    Successful: "bg-[#e7f7ee] text-[#25845b]",
-    Pending: "bg-[#fff6df] text-[#a87917]",
-    Overdue: "bg-[#fff0ed] text-[#c45a4a]",
-    Failed: "bg-[#fff0ed] text-[#c45a4a]",
+    Paid: "bg-[#fff0e9] text-[#c94a31]",
+    Successful: "bg-[#fff0e9] text-[#c94a31]",
+    Pending: "bg-[#fff1dd] text-[#ae5a20]",
+    Overdue: "bg-[#fff0e9] text-[#c74232]",
+    Failed: "bg-[#fff0e9] text-[#c74232]",
     Refunded: "bg-gray-100 text-gray-600",
-    Open: "bg-[#e9f5fb] text-[#4489a5]",
-    "In Progress": "bg-[#e8faf7] text-[#118575]",
-    Resolved: "bg-[#e7f7ee] text-[#25845b]",
-    Closed: "bg-[#e7f7ee] text-[#25845b]",
-    High: "bg-[#fff0ed] text-[#c45a4a]",
-    Medium: "bg-[#fff6df] text-[#a87917]",
-    Low: "bg-[#e8faf7] text-[#118575]"
+    Open: "bg-[#fff3eb] text-[#b65b35]",
+    "In Progress": "bg-[#fff0e9] text-[#d9442f]",
+    Resolved: "bg-[#fff0e9] text-[#c94a31]",
+    Closed: "bg-[#fff0e9] text-[#c94a31]",
+    High: "bg-[#fff0e9] text-[#c74232]",
+    Medium: "bg-[#fff1dd] text-[#ae5a20]",
+    Low: "bg-[#fff0e9] text-[#d9442f]"
   }
 
   return (
@@ -185,17 +185,17 @@ export default function SecretaryDashboard() {
       {
         label: "Open",
         count: data.complaints.filter((item) => String(item.status).toLowerCase() === "open").length,
-        color: "#63b9d0"
+        color: "#dd7748"
       },
       {
         label: "In Progress",
         count: data.complaints.filter((item) => String(item.status).toLowerCase() === "in progress").length,
-        color: "#16a995"
+        color: "#ef553b"
       },
       {
         label: "Resolved",
         count: data.complaints.filter((item) => String(item.status).toLowerCase() === "resolved").length,
-        color: "#6db58a"
+        color: "#e57945"
       }
     ]
 
@@ -218,7 +218,7 @@ export default function SecretaryDashboard() {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#e5efed] bg-white p-10 text-center text-[#668780]">
+      <div className="rounded-2xl border border-[#f0e2dc] bg-white p-10 text-center text-[#806e69]">
         Loading society dashboard...
       </div>
     )
@@ -263,37 +263,37 @@ export default function SecretaryDashboard() {
         </div>
       )}
 
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#e2f8f3] via-[#edf9f6] to-[#f7fcfb] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#ffe3d8] via-[#fff0e9] to-[#fffaf7] p-6 sm:p-8">
         <div className="relative z-10 max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#118575]">
-            <span className="h-2 w-2 rounded-full bg-[#16a995]" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-[#d9442f]">
+            <span className="h-2 w-2 rounded-full bg-[#ef553b]" />
             SOCIETY OVERVIEW
           </span>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#176b5b] sm:text-3xl">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-[#8f2f24] sm:text-3xl">
             Welcome back, Secretary!
           </h1>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-[#668780]">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-[#806e69]">
             Here is the latest overview of your community, maintenance collection and resident requests.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <div className="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-medium text-[#53776e]">
-              <CheckCircle2 size={15} className="text-[#16a995]" />
+            <div className="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-medium text-[#725b54]">
+              <CheckCircle2 size={15} className="text-[#ef553b]" />
               Society portal active
             </div>
-            <div className="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-medium text-[#53776e]">
-              <Clock3 size={15} className="text-[#16a995]" />
+            <div className="flex items-center gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-medium text-[#725b54]">
+              <Clock3 size={15} className="text-[#ef553b]" />
               {currentDate.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
             </div>
           </div>
         </div>
         <div className="pointer-events-none absolute -right-8 -top-16 h-64 w-64 rounded-full border-[32px] border-white/40" />
-        <div className="pointer-events-none absolute -bottom-20 right-32 h-48 w-48 rounded-full bg-[#b9eee1]/40" />
+        <div className="pointer-events-none absolute -bottom-20 right-32 h-48 w-48 rounded-full bg-[#ffc8b5]/40" />
       </section>
 
       <section>
         <div className="mb-4">
-          <h2 className="text-lg font-bold text-[#183b37]">Society at a glance</h2>
-          <p className="mt-1 text-sm text-[#78918c]">A live summary of your community.</p>
+          <h2 className="text-lg font-bold text-[#332624]">Society at a glance</h2>
+          <p className="mt-1 text-sm text-[#806e69]">A live summary of your community.</p>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat) => <StatCard key={stat.title} {...stat} />)}
@@ -301,59 +301,59 @@ export default function SecretaryDashboard() {
       </section>
 
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="rounded-2xl border border-[#e5efed] bg-white p-5 lg:col-span-2">
+        <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-bold text-[#183b37]">Maintenance collection</h2>
-              <p className="mt-1 text-sm text-[#78918c]">Current-month bills and successful payments</p>
+              <h2 className="font-bold text-[#332624]">Maintenance collection</h2>
+              <p className="mt-1 text-sm text-[#806e69]">Current-month bills and successful payments</p>
             </div>
-            <span className="rounded-lg bg-[#e8faf7] px-3 py-1.5 text-xs font-semibold text-[#118575]">{monthLabel}</span>
+            <span className="rounded-lg bg-[#fff0e9] px-3 py-1.5 text-xs font-semibold text-[#d9442f]">{monthLabel}</span>
           </div>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl bg-[#f5fbfa] p-4">
-              <p className="text-xs text-[#78918c]">Total billed</p>
-              <p className="mt-2 text-2xl font-bold text-[#183b37]">{formatMoney(metrics.totalBilled)}</p>
+            <div className="rounded-xl bg-[#fffaf7] p-4">
+              <p className="text-xs text-[#806e69]">Total billed</p>
+              <p className="mt-2 text-2xl font-bold text-[#332624]">{formatMoney(metrics.totalBilled)}</p>
             </div>
-            <div className="rounded-xl bg-[#eaf8f0] p-4">
-              <p className="text-xs text-[#56836d]">Collected this month</p>
-              <p className="mt-2 text-2xl font-bold text-[#25845b]">{formatMoney(metrics.totalCollected)}</p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-[#25845b]">
+            <div className="rounded-xl bg-[#fff0e9] p-4">
+              <p className="text-xs text-[#8f5540]">Collected this month</p>
+              <p className="mt-2 text-2xl font-bold text-[#c94a31]">{formatMoney(metrics.totalCollected)}</p>
+              <p className="mt-1 flex items-center gap-1 text-xs text-[#c94a31]">
                 <ArrowUpRight size={14} /> {metrics.collectionPercent}% of billed amount
               </p>
             </div>
-            <div className="rounded-xl bg-[#fff8e9] p-4">
-              <p className="text-xs text-[#987f4d]">Outstanding</p>
-              <p className="mt-2 text-2xl font-bold text-[#a87917]">{formatMoney(metrics.outstanding)}</p>
-              <p className="mt-1 flex items-center gap-1 text-xs text-[#a87917]">
+            <div className="rounded-xl bg-[#fff1dd] p-4">
+              <p className="text-xs text-[#806e69]">Outstanding</p>
+              <p className="mt-2 text-2xl font-bold text-[#ae5a20]">{formatMoney(metrics.outstanding)}</p>
+              <p className="mt-1 flex items-center gap-1 text-xs text-[#ae5a20]">
                 <ArrowDownRight size={14} /> Remaining on current-month bills
               </p>
             </div>
           </div>
           <div className="mt-6">
             <div className="mb-2 flex justify-between text-xs">
-              <span className="font-medium text-[#53776e]">Collection progress</span>
-              <span className="font-bold text-[#118575]">{metrics.collectionPercent}%</span>
+              <span className="font-medium text-[#725b54]">Collection progress</span>
+              <span className="font-bold text-[#d9442f]">{metrics.collectionPercent}%</span>
             </div>
-            <div className="h-2.5 overflow-hidden rounded-full bg-[#e8f2ef]">
+            <div className="h-2.5 overflow-hidden rounded-full bg-[#f0e2dc]">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#16a995] to-[#65cdb1]"
+                className="h-full rounded-full bg-gradient-to-r from-[#ef553b] to-[#ff9a68]"
                 style={{ width: `${metrics.collectionPercent}%` }}
               />
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#e5efed] bg-white p-5">
-          <h2 className="font-bold text-[#183b37]">Complaint status</h2>
-          <p className="mt-1 text-sm text-[#78918c]">Current database breakdown</p>
+        <div className="rounded-2xl border border-[#f0e2dc] bg-white p-5">
+          <h2 className="font-bold text-[#332624]">Complaint status</h2>
+          <p className="mt-1 text-sm text-[#806e69]">Current database breakdown</p>
           <div className="mt-6 space-y-5">
             {metrics.complaintBreakdown.map((item) => (
               <div key={item.label}>
                 <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className="text-[#668780]">{item.label}</span>
-                  <span className="font-bold text-[#183b37]">{item.count}</span>
+                  <span className="text-[#806e69]">{item.label}</span>
+                  <span className="font-bold text-[#332624]">{item.count}</span>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-[#edf4f2]">
+                <div className="h-2 overflow-hidden rounded-full bg-[#f5e9e4]">
                   <div
                     className="h-full rounded-full"
                     style={{
@@ -365,29 +365,29 @@ export default function SecretaryDashboard() {
               </div>
             ))}
           </div>
-          <div className="mt-6 rounded-xl bg-[#f5fbfa] p-3 text-xs leading-5 text-[#78918c]">
+          <div className="mt-6 rounded-xl bg-[#fffaf7] p-3 text-xs leading-5 text-[#806e69]">
             {data.complaints.length} complaints recorded in the database.
           </div>
         </div>
       </section>
 
       <section className="grid grid-cols-1 gap-6 2xl:grid-cols-5">
-        <div className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white 2xl:col-span-3">
-          <div className="flex items-center justify-between border-b border-[#edf3f1] p-5">
+        <div className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white 2xl:col-span-3">
+          <div className="flex items-center justify-between border-b border-[#f5e9e4] p-5">
             <div>
-              <h2 className="font-bold text-[#183b37]">Recent payments</h2>
-              <p className="mt-1 text-xs text-[#78918c]">Latest maintenance transactions</p>
+              <h2 className="font-bold text-[#332624]">Recent payments</h2>
+              <p className="mt-1 text-xs text-[#806e69]">Latest maintenance transactions</p>
             </div>
-            <span className="rounded-lg bg-[#e8faf7] px-3 py-2 text-xs font-semibold text-[#118575]">
+            <span className="rounded-lg bg-[#fff0e9] px-3 py-2 text-xs font-semibold text-[#d9442f]">
               {metrics.recentPayments.length} records
             </span>
           </div>
           {metrics.recentPayments.length === 0 ? (
-            <p className="p-5 text-sm text-[#78918c]">No payment records found.</p>
+            <p className="p-5 text-sm text-[#806e69]">No payment records found.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[600px] text-left text-sm">
-                <thead className="bg-[#f8fcfb] text-xs text-[#78918c]">
+                <thead className="bg-[#fff7f3] text-xs text-[#806e69]">
                   <tr>
                     <th className="px-5 py-3 font-semibold">Resident</th>
                     <th className="px-5 py-3 font-semibold">Date</th>
@@ -397,18 +397,18 @@ export default function SecretaryDashboard() {
                 </thead>
                 <tbody>
                   {metrics.recentPayments.map((payment, index) => (
-                    <tr key={getId(payment) ?? index} className="border-t border-[#edf3f1] hover:bg-[#f8fcfb]">
+                    <tr key={getId(payment) ?? index} className="border-t border-[#f5e9e4] hover:bg-[#fff7f3]">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-[#183b37]">
+                        <p className="font-semibold text-[#332624]">
                           {payment.resident ?? payment.residentName ?? payment.name ?? `Resident ${payment.residentId ?? ""}`}
                         </p>
-                        <p className="mt-1 text-xs text-[#91a6a1]">
+                        <p className="mt-1 text-xs text-[#a8958e]">
                           {payment.apartment ?? payment.apartmentNo ?? payment.apartmentNumber ?? "Apartment not provided"}
                           {` · ${getId(payment) ?? "—"}`}
                         </p>
                       </td>
-                      <td className="px-5 py-4 text-xs text-[#78918c]">{formatDate(getPaymentDate(payment))}</td>
-                      <td className="px-5 py-4 font-semibold text-[#183b37]">{formatMoney(getPaymentAmount(payment))}</td>
+                      <td className="px-5 py-4 text-xs text-[#806e69]">{formatDate(getPaymentDate(payment))}</td>
+                      <td className="px-5 py-4 font-semibold text-[#332624]">{formatMoney(getPaymentAmount(payment))}</td>
                       <td className="px-5 py-4"><StatusBadge status={payment.status ?? "Pending"} /></td>
                     </tr>
                   ))}
@@ -418,30 +418,30 @@ export default function SecretaryDashboard() {
           )}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white 2xl:col-span-2">
-          <div className="border-b border-[#edf3f1] p-5">
-            <h2 className="font-bold text-[#183b37]">Recent complaints</h2>
-            <p className="mt-1 text-xs text-[#78918c]">Issues reported by residents</p>
+        <div className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white 2xl:col-span-2">
+          <div className="border-b border-[#f5e9e4] p-5">
+            <h2 className="font-bold text-[#332624]">Recent complaints</h2>
+            <p className="mt-1 text-xs text-[#806e69]">Issues reported by residents</p>
           </div>
           {data.complaints.length === 0 ? (
-            <p className="p-5 text-sm text-[#78918c]">No complaints have been recorded.</p>
+            <p className="p-5 text-sm text-[#806e69]">No complaints have been recorded.</p>
           ) : (
-            <div className="divide-y divide-[#edf3f1]">
+            <div className="divide-y divide-[#f5e9e4]">
               {[...data.complaints].slice(-5).reverse().map((complaint, index) => (
                 <div key={getId(complaint) ?? index} className="p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-sm font-semibold text-[#183b37]">
+                      <p className="text-sm font-semibold text-[#332624]">
                         {complaint.title ?? complaint.subject ?? complaint.description ?? "Resident complaint"}
                       </p>
-                      <p className="mt-1 text-xs text-[#78918c]">
+                      <p className="mt-1 text-xs text-[#806e69]">
                         {getId(complaint) ?? "—"} · {complaint.apartment ?? complaint.apartmentNo ?? complaint.apartmentNumber ?? "Apartment not provided"}
                       </p>
                     </div>
                     <StatusBadge status={complaint.priority ?? "Medium"} />
                   </div>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs text-[#78918c]">{complaint.category ?? "General"}</span>
+                    <span className="text-xs text-[#806e69]">{complaint.category ?? "General"}</span>
                     <StatusBadge status={complaint.status ?? "Open"} />
                   </div>
                 </div>
@@ -451,7 +451,7 @@ export default function SecretaryDashboard() {
         </div>
       </section>
 
-      <p className="text-center text-xs text-[#91a6a1]">MySociety dashboard · Live data from your database</p>
+      <p className="text-center text-xs text-[#a8958e]">MySociety dashboard · Live data from your database</p>
     </div>
   )
 }

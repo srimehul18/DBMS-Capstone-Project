@@ -90,16 +90,16 @@ export default function DataTable({
   const totalColumns = columns.length + (hasActions ? 1 : 0)
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-[#e5efed] bg-white shadow-sm">
-      <div className="flex flex-col gap-4 border-b border-[#edf3f1] p-5 sm:flex-row sm:items-center sm:justify-between">
+    <section className="overflow-hidden rounded-2xl border border-[#f0e2dc] bg-white shadow-sm">
+      <div className="flex flex-col gap-4 border-b border-[#f5e9e4] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="font-bold text-[#183b37]">{title}</h2>
-          <p className="mt-1 text-sm text-[#78918c]">{description}</p>
+          <h2 className="font-bold text-[#332624]">{title}</h2>
+          <p className="mt-1 text-sm text-[#806e69]">{description}</p>
         </div>
 
         <div className="flex flex-wrap gap-2">
-          <label className="flex items-center gap-2 rounded-xl border border-[#e5efed] bg-[#f8fcfb] px-3 py-2">
-            <Search size={16} className="text-[#78918c]" />
+          <label className="flex items-center gap-2 rounded-xl border border-[#f0e2dc] bg-[#fff7f3] px-3 py-2">
+            <Search size={16} className="text-[#806e69]" />
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -112,7 +112,7 @@ export default function DataTable({
             <button
               type="button"
               onClick={onAdd}
-              className="flex items-center gap-2 rounded-xl bg-[#16a995] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#118575]"
+              className="flex items-center gap-2 rounded-xl bg-[#ef553b] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#d9442f]"
             >
               <Plus size={17} />
               {addLabel}
@@ -123,7 +123,7 @@ export default function DataTable({
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-[650px] text-left text-sm">
-          <thead className="bg-[#f8fcfb] text-xs text-[#78918c]">
+          <thead className="bg-[#fff7f3] text-xs text-[#806e69]">
             <tr>
               {columns.map((column) => (
                 <th
@@ -153,7 +153,7 @@ export default function DataTable({
                   row.amenity_id ??
                   index
                 }
-                className="border-t border-[#edf3f1] transition hover:bg-[#f8fcfb]"
+                className="border-t border-[#f5e9e4] transition hover:bg-[#fff7f3]"
               >
                 {columns.map((column) => {
                   const value = row[column.key]
@@ -161,7 +161,7 @@ export default function DataTable({
                   return (
                     <td
                       key={column.key}
-                      className="px-5 py-4 text-[#53776e]"
+                      className="px-5 py-4 text-[#725b54]"
                     >
                       {column.render ? (
                         column.render(value, row)
@@ -183,7 +183,7 @@ export default function DataTable({
                           onClick={() => onEdit(row)}
                           title="Edit record"
                           aria-label={`Edit record ${row.id ?? ""}`}
-                          className="rounded-lg border border-[#dcebe7] p-2 text-[#53776e] transition hover:bg-[#eaf8f5] hover:text-[#118575]"
+                          className="rounded-lg border border-[#eedbd3] p-2 text-[#725b54] transition hover:bg-[#fff0e9] hover:text-[#d9442f]"
                         >
                           <Pencil size={16} />
                         </button>
@@ -217,11 +217,11 @@ export default function DataTable({
                   colSpan={totalColumns}
                   className="px-5 py-14 text-center"
                 >
-                  <Inbox size={28} className="mx-auto text-[#91a6a1]" />
-                  <p className="mt-3 text-sm font-medium text-[#53776e]">
+                  <Inbox size={28} className="mx-auto text-[#a8958e]" />
+                  <p className="mt-3 text-sm font-medium text-[#725b54]">
                     No matching records found
                   </p>
-                  <p className="mt-1 text-xs text-[#91a6a1]">
+                  <p className="mt-1 text-xs text-[#a8958e]">
                     Try another search term.
                   </p>
                 </td>
@@ -231,7 +231,7 @@ export default function DataTable({
         </table>
       </div>
 
-      <div className="flex items-center justify-between border-t border-[#edf3f1] px-5 py-3 text-xs text-[#78918c]">
+      <div className="flex items-center justify-between border-t border-[#f5e9e4] px-5 py-3 text-xs text-[#806e69]">
         <span>{filteredData.length} record(s)</span>
         <span></span>
       </div>

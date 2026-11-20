@@ -70,26 +70,26 @@ const roles = [
 
 function RoleSelection({ onSelectRole }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f5fbfa] px-5 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-[#fffaf7] px-5 py-10">
       <div className="w-full max-w-4xl">
         <div className="mb-10 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e8faf7] text-[#16a995]">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#fff0e9] text-[#ef553b]">
             <Leaf size={34} />
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#176b5b]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#8f2f24]">
             MySociety
           </h1>
 
-          <p className="mt-2 text-sm text-[#78918c]">
+          <p className="mt-2 text-sm text-[#806e69]">
             Apartment & Society Management System
           </p>
 
-          <h2 className="mt-8 text-xl font-bold text-[#244b43]">
+          <h2 className="mt-8 text-xl font-bold text-[#49332e]">
             Continue as
           </h2>
 
-          <p className="mt-2 text-sm text-[#78918c]">
+          <p className="mt-2 text-sm text-[#806e69]">
             
           </p>
         </div>
@@ -99,28 +99,28 @@ function RoleSelection({ onSelectRole }) {
             <button
               key={name}
               onClick={() => onSelectRole(name)}
-              className="rounded-2xl border border-[#e5efed] bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#16a995] hover:shadow-md"
+              className="rounded-2xl border border-[#f0e2dc] bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:border-[#ef553b] hover:shadow-md"
             >
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8faf7] text-[#16a995]">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff0e9] text-[#ef553b]">
                 <Icon size={25} />
               </div>
 
-              <h3 className="text-lg font-bold text-[#176b5b]">
+              <h3 className="text-lg font-bold text-[#8f2f24]">
                 {name}
               </h3>
 
-              <p className="mt-2 min-h-12 text-sm leading-6 text-[#78918c]">
+              <p className="mt-2 min-h-12 text-sm leading-6 text-[#806e69]">
                 {description}
               </p>
 
-              <div className="mt-5 text-sm font-semibold text-[#118575]">
+              <div className="mt-5 text-sm font-semibold text-[#d9442f]">
                 Continue as {name} →
               </div>
             </button>
           ))}
         </div>
 
-        <p className="mt-8 text-center text-xs text-[#91a6a1]">
+        <p className="mt-8 text-center text-xs text-[#a8958e]">
           ------
         </p>
       </div>
@@ -137,30 +137,30 @@ function ResidentSelection({
   onRetry
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f5fbfa] px-5 py-10">
-      <div className="w-full max-w-xl rounded-2xl border border-[#e5efed] bg-white p-6 shadow-sm sm:p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#fffaf7] px-5 py-10">
+      <div className="w-full max-w-xl rounded-2xl border border-[#f0e2dc] bg-white p-6 shadow-sm sm:p-8">
         <button
           onClick={onBack}
-          className="mb-6 flex items-center gap-2 text-sm font-medium text-[#65817a] transition hover:text-[#118575]"
+          className="mb-6 flex items-center gap-2 text-sm font-medium text-[#806e69] transition hover:text-[#d9442f]"
         >
           <ArrowLeft size={17} />
           Back to role selection
         </button>
 
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8faf7] text-[#16a995]">
+        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#fff0e9] text-[#ef553b]">
           <UserRound size={25} />
         </div>
 
-        <h1 className="text-2xl font-bold text-[#176b5b]">
+        <h1 className="text-2xl font-bold text-[#8f2f24]">
           Select Resident
         </h1>
 
-        <p className="mt-2 text-sm leading-6 text-[#78918c]">
+        <p className="mt-2 text-sm leading-6 text-[#806e69]">
           Choose your resident record to continue to MySociety.
         </p>
 
         {loading ? (
-          <div className="py-10 text-center text-sm text-[#78918c]">
+          <div className="py-10 text-center text-sm text-[#806e69]">
             Loading residents...
           </div>
         ) : error ? (
@@ -169,13 +169,13 @@ function ResidentSelection({
 
             <button
               onClick={onRetry}
-              className="mt-3 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#176b5b] ring-1 ring-[#d9e8e4] hover:bg-[#f5fbfa]"
+              className="mt-3 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#8f2f24] ring-1 ring-[#f0e2dc] hover:bg-[#fffaf7]"
             >
               Try again
             </button>
           </div>
         ) : residents.length === 0 ? (
-          <p className="mt-6 rounded-xl bg-[#f5fbfa] p-4 text-sm text-[#78918c]">
+          <p className="mt-6 rounded-xl bg-[#fffaf7] p-4 text-sm text-[#806e69]">
             No residents were found. Add a resident before continuing.
           </p>
         ) : (
@@ -184,18 +184,18 @@ function ResidentSelection({
               <button
                 key={resident.id}
                 onClick={() => onSelectResident(resident)}
-                className="flex w-full items-center justify-between gap-4 rounded-xl border border-[#e5efed] p-4 text-left transition hover:border-[#16a995] hover:bg-[#f5fbfa]"
+                className="flex w-full items-center justify-between gap-4 rounded-xl border border-[#f0e2dc] p-4 text-left transition hover:border-[#ef553b] hover:bg-[#fffaf7]"
               >
                 <div>
-                  <p className="font-semibold text-[#244b43]">
+                  <p className="font-semibold text-[#49332e]">
                     {resident.name}
                   </p>
-                  <p className="mt-1 text-sm text-[#78918c]">
+                  <p className="mt-1 text-sm text-[#806e69]">
                     Apartment {resident.apartment}
                   </p>
                 </div>
 
-                <span className="text-sm font-semibold text-[#118575]">
+                <span className="text-sm font-semibold text-[#d9442f]">
                   Select →
                 </span>
               </button>
@@ -203,7 +203,7 @@ function ResidentSelection({
           </div>
         )}
 
-        <p className="mt-6 text-xs leading-5 text-[#91a6a1]">
+        <p className="mt-6 text-xs leading-5 text-[#a8958e]">
           Demonstration mode: selecting a resident does not verify their identity.
         </p>
       </div>
